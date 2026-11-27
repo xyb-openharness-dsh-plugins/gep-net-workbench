@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/gep-net-workbench",
+  "title": "小肠肽宝工作台 · 胃肠胰神经内分泌肿瘤",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/gep-net-workbench",
+  "description": "胃肠胰神经内分泌肿瘤（GEP-NET · 罕见病 #31）患者与照护者工作台：WHO G1/G2/G3与Ki-67建档、CgA/5-HIAA与潮红腹泻离散追踪、SSA/PRRT治疗泳道与临床研究匹配",
+  "slug": "gep-net",
+  "targetUsers": "胃肠胰神经内分泌肿瘤（GEP-NET）患者及照护者",
+  "scenario": "WHO分级与SSTR表达建档、CgA与潮红腹泻离散监测、长效SSA洗脱与PRRT随访、临床研究线索核对",
+  "completion": "M0-M7 全周期可安装交付并跑通数据目录、临床研究、档案新建与 MinerU 解析闭环",
+  "coreFlow": [
+    "WHO分级与SSTR建档",
+    "CgA/5-HIAA与离散症状追踪",
+    "SSA/靶向/PRRT与心脏随访",
+    "临床研究匹配与就诊提问清单"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.65
+}
