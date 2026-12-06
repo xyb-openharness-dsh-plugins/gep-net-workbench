@@ -21,7 +21,8 @@ export const FILES = [
   'primer.css',
   'page-view.js',
   'page-view.css',
-  'buttons-pill-system.css'
+  'buttons-pill-system.css',
+  'i18n.js'
 ];
 
 function sub(src, oldStr, newStr, label) {

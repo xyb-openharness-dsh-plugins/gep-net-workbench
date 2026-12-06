@@ -760,6 +760,11 @@
     main.innerHTML = html;
     renderNav();
     updateChrome();
+    if (global.WB_I18N) {
+      if (typeof global.WB_I18N.captureShellSnapshot === 'function') global.WB_I18N.captureShellSnapshot();
+      if (typeof global.WB_I18N.applyStaticI18n === 'function') global.WB_I18N.applyStaticI18n();
+      if (typeof global.WB_I18N.translateSubtree === 'function') global.WB_I18N.translateSubtree(main);
+    }
     if (global.StylePicker && global.SHOW_STYLE_PICKER && state.page === 'dashboard') {
       if (typeof global.StylePicker.mount === 'function') global.StylePicker.mount();
     }
@@ -774,6 +779,9 @@
         '<div class="modal-head"><h3>' + esc(title) + '</h3><button type="button" class="btn sm" data-action="close-modal">关闭</button></div>' +
         '<div class="modal-body">' + bodyHtml + '</div>' +
       '</div></div>';
+    if (global.WB_I18N && typeof global.WB_I18N.translateSubtree === 'function') {
+      global.WB_I18N.translateSubtree(root);
+    }
   }
 
   function closeModal() {
@@ -887,6 +895,13 @@
       state.page = 'reports';
       state.reportsSub = 'settings';
       renderMain();
+      return;
+    }
+    if (act === 'toggle-lang') {
+      if (global.WB_I18N && typeof global.WB_I18N.toggleLang === 'function') {
+        global.WB_I18N.toggleLang();
+        renderMain();
+      }
       return;
     }
     if (act === 'native-pick-dir') {
