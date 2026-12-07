@@ -45,6 +45,15 @@
     '已挂载': 'Mounted',
     '已连接': 'Connected',
     '设置': 'Settings',
+    '已激活': 'Active',
+    '本机 SQLite 已连接': 'Local SQLite connected',
+    '演示模式': 'Demo Mode',
+    '目录': 'Dir',
+    '陈女士': 'Ms. Chen',
+    '疾病概要（?）': 'Disease Primer (?)',
+    '疾病概要': 'Disease Primer',
+    '潮红腹泻': 'Flushing / Diarrhea',
+    'CgA / 5-HIAA / NSE / 潮红腹泻 / eGFR': 'CgA / 5-HIAA / NSE / Flushing & Diarrhea / eGFR',
     '大字 Aa': 'Large Aa',
     'AI 对话': 'AI Chat',
     '切换或新建档案': 'Switch or create profile',
@@ -190,6 +199,8 @@
 
   /* 常见短语模式替换（在精确匹配之外处理带数值的句子） */
   var PATTERNS = [
+    [/^当前档案[:：]\s*/, 'Active: '],
+    [/\s*·\s*目录[:：]\s*/g, ' · Dir: '],
     [/^CgA\s*\(ng\/mL\)$/i, 'Chromogranin A (CgA) (ng/mL)'],
     [/^5-HIAA\s*\(mg\/24h\)$/i, '24h Urine 5-HIAA (mg/24h)'],
     [/^NSE\s*\(ng\/mL\)$/i, 'NSE (ng/mL)'],
@@ -218,7 +229,7 @@
       out = out.replace(PATTERNS[i][0], PATTERNS[i][1]);
     }
     // Partial dictionary replacements inside longer composite sentences (longest keys first!)
-    if (out === trimmed) {
+    if (/[\u4e00-\u9fa5]/.test(out)) {
       var keys = Object.keys(DICT).sort(function (a, b) { return b.length - a.length; });
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j];

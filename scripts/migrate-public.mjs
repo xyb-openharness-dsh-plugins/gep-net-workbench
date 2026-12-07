@@ -2,7 +2,7 @@
 /**
  * public/ 定点移植（小肠肽宝 GepNetPal 版）：复制 prototypes/v0.2 → 定点替换，不手抄。
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +23,10 @@ export const FILES = [
   'page-view.css',
   'buttons-pill-system.css',
   'i18n.js'
+];
+export const ASSET_FILES = [
+  'fonts/inter-latin-wght-normal.woff2',
+  'fonts/OFL-Inter.txt'
 ];
 
 function sub(src, oldStr, newStr, label) {
@@ -100,7 +104,19 @@ function main() {
       writeFileSync(dest, out, 'utf8');
     }
   }
-  console.log(CHECK ? 'PASS migrate-public --check' : `BUILT public/ (${FILES.length} files, SHOW_STYLE_PICKER=false)`);
+  for (const f of ASSET_FILES) {
+    const src = join(SRC, f);
+    const dest = join(OUT, f);
+    if (CHECK) {
+      const cur = readFileSync(dest);
+      const exp = readFileSync(src);
+      if (!cur.equals(exp)) throw new Error(`public/${f} 与原型静态资源不一致，请运行 npm run build`);
+    } else {
+      mkdirSync(dirname(dest), { recursive: true });
+      copyFileSync(src, dest);
+    }
+  }
+  console.log(CHECK ? 'PASS migrate-public --check' : `BUILT public/ (${FILES.length} files + ${ASSET_FILES.length} assets, SHOW_STYLE_PICKER=false)`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -18,7 +18,9 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.pdf': 'application/pdf'
+  '.pdf': 'application/pdf',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 export function sendJson(res, status, obj) {
@@ -84,7 +86,7 @@ function serveStatic(publicDir, reqPath, res) {
   res.end(readFileSync(target));
 }
 
-export function createRequestHandler(wb, { publicDir = DEFAULT_PUBLIC_DIR, version = '0.1.1', apiBase = '' } = {}) {
+export function createRequestHandler(wb, { publicDir = DEFAULT_PUBLIC_DIR, version = '0.1.2', apiBase = '' } = {}) {
   return async (req, res) => {
     const url = new URL(req.url || '/', 'http://127.0.0.1');
     const path = stripMount(decodeURIComponent(url.pathname));

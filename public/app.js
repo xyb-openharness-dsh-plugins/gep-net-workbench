@@ -2,9 +2,10 @@
 (function (global) {
   'use strict';
 
-  var APP_INFO = { version: 'v0.1.1', build: '2026-12-07' };
+  var APP_INFO = { version: 'v0.1.2', build: '2026-12-08' };
   var D = global.DEMO_DATA;
   var MAX_CHART_METRICS = 3;
+  function T(s) { return (global.WB_I18N && typeof global.WB_I18N.t === 'function') ? global.WB_I18N.t(s) : s; }
 
   var ROUTES = ['dashboard', 'workup', 'metrics', 'timeline', 'care', 'clinical', 'mind', 'reports'];
   var ROUTE_LABELS = {
@@ -237,19 +238,19 @@
     var dot = document.getElementById('dir-dot');
     var dotTxt = document.getElementById('dir-status-text');
     if (dot) dot.className = isDirMounted ? 'dot ok' : 'dot';
-    if (dotTxt) dotTxt.textContent = isDirMounted ? '已激活' : '未挂载';
+    if (dotTxt) dotTxt.textContent = T(isDirMounted ? '已激活' : '未挂载');
 
     var av = document.getElementById('profile-avatar');
     var pn = document.getElementById('profile-name');
     var pm = document.getElementById('profile-meta');
     if (av) av.textContent = (p.name || '患').charAt(0);
-    if (pn) pn.textContent = p.name + '的资料';
-    if (pm) pm.textContent = (p.meta && p.meta.stageLabel ? p.meta.stageLabel : '档案') + ' · ' + (p.is_demo ? '模拟资料' : '自建真实');
+    if (pn) pn.textContent = T(p.name + '的资料');
+    if (pm) pm.textContent = T((p.meta && p.meta.stageLabel ? p.meta.stageLabel : '档案') + ' · ' + (p.is_demo ? '模拟资料' : '自建真实'));
 
     if (!el) return;
     var dirTxt = state.dataDir ? state.dataDir : '未挂载';
     var modeTxt = apiBase() != null ? '本机 SQLite 已连接' : '演示模式';
-    el.textContent = '当前档案：' + p.name + ' · 目录：' + dirTxt + ' · ' + modeTxt;
+    el.textContent = T('当前档案：' + p.name + ' · 目录：' + dirTxt + ' · ' + modeTxt);
   }
 
   function renderDashboard(p) {

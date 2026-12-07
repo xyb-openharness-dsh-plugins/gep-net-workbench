@@ -12,7 +12,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILES, expected, OUT } from './migrate-public.mjs';
+import { FILES, ASSET_FILES, expected, OUT } from './migrate-public.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 /* trial-match.js 只在保留试验线的仓存在（裁剪仓如实没有）；存在才逐字节比对。 */
@@ -30,6 +30,12 @@ for (const f of FILES) {
   let pub = '';
   try { pub = readFileSync(join(OUT, f), 'utf8'); } catch { problems.push(`public/${f} 缺失`); continue; }
   if (pub !== expected(f)) problems.push(`public/${f} 与定点移植产物不一致（白名单之外被改动）`);
+}
+for (const f of ASSET_FILES) {
+  const proto = readFileSync(join(ROOT, 'prototypes/v0.2', f));
+  let pub = null;
+  try { pub = readFileSync(join(OUT, f)); } catch { problems.push(`public/${f} 缺失`); continue; }
+  if (!proto.equals(pub)) problems.push(`public/${f} 与原型静态资源逐字节不一致`);
 }
 
 if (problems.length) {
