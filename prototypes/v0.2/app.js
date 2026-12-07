@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var APP_INFO = { version: 'v0.1.0', build: '2026-11-27' };
+  var APP_INFO = { version: 'v0.1.1', build: '2026-12-07' };
   var D = global.DEMO_DATA;
   var MAX_CHART_METRICS = 3;
 
