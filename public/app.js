@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var APP_INFO = { version: 'v0.1.2', build: '2026-12-08' };
+  var APP_INFO = { version: 'v0.1.3', build: '2026-12-14' };
   var D = global.DEMO_DATA;
   var MAX_CHART_METRICS = 3;
   function T(s) { return (global.WB_I18N && typeof global.WB_I18N.t === 'function') ? global.WB_I18N.t(s) : s; }
@@ -96,7 +96,7 @@
   function toast(msg) {
     var el = document.getElementById('toast-root');
     if (!el) return;
-    el.textContent = msg;
+    el.textContent = T(msg);
     el.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.hidden = true; }, 3200);
@@ -233,7 +233,7 @@
     var vc = document.getElementById('ver-chip');
     var fv = document.getElementById('footer-ver');
     if (vc) vc.textContent = APP_INFO.version;
-    if (fv) fv.textContent = '版本 ' + APP_INFO.version + ' · 仅第①层事实与第②层解释';
+    if (fv) fv.textContent = T('版本 ' + APP_INFO.version + ' · 仅第①层事实与第②层解释');
     var isDirMounted = Boolean(state.dataDir);
     var dot = document.getElementById('dir-dot');
     var dotTxt = document.getElementById('dir-status-text');
@@ -243,7 +243,7 @@
     var av = document.getElementById('profile-avatar');
     var pn = document.getElementById('profile-name');
     var pm = document.getElementById('profile-meta');
-    if (av) av.textContent = (p.name || '患').charAt(0);
+    if (av) av.textContent = T((p.name || '患').charAt(0));
     if (pn) pn.textContent = T(p.name + '的资料');
     if (pm) pm.textContent = T((p.meta && p.meta.stageLabel ? p.meta.stageLabel : '档案') + ' · ' + (p.is_demo ? '模拟资料' : '自建真实'));
 
