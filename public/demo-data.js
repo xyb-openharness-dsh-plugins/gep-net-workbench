@@ -3,7 +3,7 @@
   'use strict';
 
   var APP_INFO = {
-    version: 'v0.1.3',
+    version: 'v0.1.4',
     build: '2026-12-14',
     notice: '演示数据（合成示例）· 仅做第①层事实整理与第②层患者向解释 · 不替代神经内分泌肿瘤多学科（MDT）评估与医生诊治'
   };

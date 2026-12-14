@@ -4,7 +4,7 @@
 - **Slug**：`gep-net`
 - **品牌**：小肠肽宝 GepNetPal
 - **病种**：胃肠胰神经内分泌肿瘤（Gastroenteropancreatic Neuroendocrine Tumor, GEP-NET · 罕见病 #31）
-- **当前版本**：`0.1.3`
+- **当前版本**：`0.1.4`
 
 ## 里程碑状态
 

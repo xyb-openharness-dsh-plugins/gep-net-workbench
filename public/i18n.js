@@ -742,6 +742,26 @@
 
   var isTranslating = false;
   var observer = null;
+  var ORIG_TEXT = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  var ORIG_ATTRS = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+
+  function recordOrigText(node) {
+    if (ORIG_TEXT && !ORIG_TEXT.has(node)) {
+      ORIG_TEXT.set(node, node.nodeValue);
+    }
+  }
+
+  function recordOrigAttr(el, attr, val) {
+    if (!ORIG_ATTRS) return;
+    var map = ORIG_ATTRS.get(el);
+    if (!map) {
+      map = {};
+      ORIG_ATTRS.set(el, map);
+    }
+    if (!Object.prototype.hasOwnProperty.call(map, attr)) {
+      map[attr] = val;
+    }
+  }
 
   function translateSubtree(root) {
     if (!root || currentLang !== 'en') return;
@@ -761,8 +781,12 @@
         }
       }
       for (var i = 0; i < nodes.length; i++) {
-        var nextVal = translateString(nodes[i].nodeValue);
-        if (nextVal !== nodes[i].nodeValue) nodes[i].nodeValue = nextVal;
+        var curVal = nodes[i].nodeValue;
+        var nextVal = translateString(curVal);
+        if (nextVal !== curVal) {
+          recordOrigText(nodes[i]);
+          nodes[i].nodeValue = nextVal;
+        }
       }
       var attrs = root.querySelectorAll ? root.querySelectorAll('[placeholder], [title], [aria-label], input[type="submit"][value], input[type="button"][value]') : [];
       for (var j = 0; j < attrs.length; j++) {
@@ -773,9 +797,44 @@
           var v = el.getAttribute(attr);
           if (v && /[\u4e00-\u9fa5]/.test(v)) {
             var tv = translateString(v);
-            if (tv !== v) el.setAttribute(attr, tv);
+            if (tv !== v) {
+              recordOrigAttr(el, attr, v);
+              el.setAttribute(attr, tv);
+            }
           }
         });
+      }
+    } finally {
+      isTranslating = false;
+    }
+  }
+
+  function restoreSubtree(root) {
+    if (!root) return;
+    isTranslating = true;
+    try {
+      if (ORIG_TEXT) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        var node;
+        while ((node = walker.nextNode())) {
+          if (ORIG_TEXT.has(node)) nodes.push(node);
+        }
+        for (var i = 0; i < nodes.length; i++) {
+          var orig = ORIG_TEXT.get(nodes[i]);
+          if (nodes[i].nodeValue !== orig) nodes[i].nodeValue = orig;
+        }
+      }
+      if (ORIG_ATTRS && root.querySelectorAll) {
+        var els = root.querySelectorAll('*');
+        for (var j = 0; j < els.length; j++) {
+          var el = els[j];
+          var map = ORIG_ATTRS.get(el);
+          if (!map) continue;
+          Object.keys(map).forEach(function (attr) {
+            el.setAttribute(attr, map[attr]);
+          });
+        }
       }
     } finally {
       isTranslating = false;
@@ -801,8 +860,12 @@
               if (p.id !== 'lang-toggle' && /[\u4e00-\u9fa5]/.test(m.target.nodeValue || '')) {
                 isTranslating = true;
                 try {
-                  var tv = translateString(m.target.nodeValue);
-                  if (tv !== m.target.nodeValue) m.target.nodeValue = tv;
+                  var cur = m.target.nodeValue;
+                  var tv = translateString(cur);
+                  if (tv !== cur) {
+                    recordOrigText(m.target);
+                    m.target.nodeValue = tv;
+                  }
                 } finally {
                   isTranslating = false;
                 }
@@ -843,38 +906,12 @@
     try { global.localStorage.setItem(STORAGE_KEY, currentLang); } catch (_) {}
     if (currentLang === 'zh-CN') {
       if (observer) observer.disconnect();
-      var skip = document.querySelector('.skip-link');
-      var bar = document.querySelector('.prototype-bar');
-      var side = document.querySelector('.sidebar');
-      var topbar = document.querySelector('.topbar');
-      var footer = document.querySelector('.app-footer');
-      if (SHELL_SNAPSHOT) {
-        if (skip && SHELL_SNAPSHOT.skip) skip.innerHTML = SHELL_SNAPSHOT.skip;
-        if (bar && SHELL_SNAPSHOT.bar) bar.innerHTML = SHELL_SNAPSHOT.bar;
-        if (side && SHELL_SNAPSHOT.side) side.innerHTML = SHELL_SNAPSHOT.side;
-        if (topbar && SHELL_SNAPSHOT.topbar) topbar.innerHTML = SHELL_SNAPSHOT.topbar;
-        if (footer && SHELL_SNAPSHOT.footer) footer.innerHTML = SHELL_SNAPSHOT.footer;
-      }
+      if (document.body) restoreSubtree(document.body);
     }
     applyStaticI18n();
   }
 
-  var SHELL_SNAPSHOT = null;
-  function captureShellSnapshot() {
-    if (SHELL_SNAPSHOT) return;
-    var skip = document.querySelector('.skip-link');
-    var bar = document.querySelector('.prototype-bar');
-    var side = document.querySelector('.sidebar');
-    var topbar = document.querySelector('.topbar');
-    var footer = document.querySelector('.app-footer');
-    SHELL_SNAPSHOT = {
-      skip: skip ? skip.innerHTML : '',
-      bar: bar ? bar.innerHTML : '',
-      side: side ? side.innerHTML : '',
-      topbar: topbar ? topbar.innerHTML : '',
-      footer: footer ? footer.innerHTML : '',
-    };
-  }
+  function captureShellSnapshot() {}
 
   global.WB_I18N = {
     getLang: function () { return currentLang; },

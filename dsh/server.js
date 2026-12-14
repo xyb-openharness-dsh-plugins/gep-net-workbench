@@ -86,7 +86,7 @@ function serveStatic(publicDir, reqPath, res) {
   res.end(readFileSync(target));
 }
 
-export function createRequestHandler(wb, { publicDir = DEFAULT_PUBLIC_DIR, version = '0.1.3', apiBase = '' } = {}) {
+export function createRequestHandler(wb, { publicDir = DEFAULT_PUBLIC_DIR, version = '0.1.4', apiBase = '' } = {}) {
   return async (req, res) => {
     const url = new URL(req.url || '/', 'http://127.0.0.1');
     const path = stripMount(decodeURIComponent(url.pathname));

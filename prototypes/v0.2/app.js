@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var APP_INFO = { version: 'v0.1.3', build: '2026-12-14' };
+  var APP_INFO = { version: 'v0.1.4', build: '2026-12-14' };
   var D = global.DEMO_DATA;
   var MAX_CHART_METRICS = 3;
   function T(s) { return (global.WB_I18N && typeof global.WB_I18N.t === 'function') ? global.WB_I18N.t(s) : s; }
